@@ -2,6 +2,7 @@ const WasteListing = require('../models/WasteListing');
 const CollectionRequest = require('../models/CollectionRequest');
 const Notification = require('../models/Notification');
 const User = require('../models/User');
+const { resolveUploadedFileUrl } = require('../middleware/uploadMiddleware');
 
 exports.createListing = async (req, res, next) => {
   try {
@@ -32,7 +33,7 @@ exports.createListing = async (req, res, next) => {
     }
 
     const image = req.file
-      ? `/uploads/${req.file.filename}`
+      ? resolveUploadedFileUrl(req.file)
       : imageUrl || '';
 
     const listing = await WasteListing.create({
@@ -305,7 +306,7 @@ exports.updateListing = async (req, res, next) => {
     }
 
     if (req.file) {
-      listing.image = `/uploads/${req.file.filename}`;
+      listing.image = resolveUploadedFileUrl(req.file);
     } else if (imageUrl !== undefined) {
       listing.image = imageUrl;
     }

@@ -1,6 +1,7 @@
 const User = require('../models/User');
 const Review = require('../models/Review');
 const WasteListing = require('../models/WasteListing');
+const { resolveUploadedFileUrl } = require('../middleware/uploadMiddleware');
 
 exports.getUserById = async (req, res, next) => {
   try {
@@ -53,7 +54,7 @@ exports.updateProfile = async (req, res, next) => {
     }
 
     if (req.file) {
-      user.profileImage = `/uploads/${req.file.filename}`;
+      user.profileImage = resolveUploadedFileUrl(req.file);
     } else if (req.body.profileImage !== undefined) {
       user.profileImage = req.body.profileImage;
     }

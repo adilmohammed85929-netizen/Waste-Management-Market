@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
 
 const { connectDB, getConnectionMode } = require('./config/db');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
@@ -18,28 +19,74 @@ const reviewRoutes = require('./routes/reviewRoutes');
 const communityRoutes = require('./routes/communityRoutes');
 const notificationRoutes = require('./routes/notificationRoutes');
 
-const fs = require('fs');
-
 const app = express();
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || ['http://localhost:5173', 'http://127.0.0.1:5173'],
+    origin: process.env.CLIENT_URL || true,
     credentials: true,
   })
 );
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+if (!process.env.VERCEL) {
+  app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+}
 
-app.get('/api/health', (_req, res) => {
-  res.json({
-    success: true,
-    service: 'EcoCycle API',
-    dbMode: getConnectionMode(),
-    timestamp: new Date().toISOString(),
-  });
+let initPromise = null;
+async function ensureInitialized() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      await connectDB();
+      const autoSeed = process.env.AUTO_SEED !== 'false';
+      if (autoSeed) {
+        const userCount = await User.countDocuments();
+        if (userCount === 0) {
+          console.log(
+            'Empty database detected. Seeding EcoCycle demonstration data...'
+          );
+          await seedDatabase({ clearExisting: false });
+        }
+      }
+    })().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
+}
+
+app.get('/api/health', async (_req, res) => {
+  try {
+    if (process.env.MONGODB_URI || !process.env.VERCEL) {
+      await ensureInitialized();
+    }
+    res.json({
+      success: true,
+      service: 'EcoCycle API',
+      dbMode: getConnectionMode(),
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err) {
+    res.status(503).json({
+      success: false,
+      service: 'EcoCycle API',
+      dbMode: getConnectionMode(),
+      message: err.message,
+      timestamp: new Date().toISOString(),
+    });
+  }
+});
+
+app.use('/api', async (_req, res, next) => {
+  try {
+    await ensureInitialized();
+    next();
+  } catch (err) {
+    if (err.statusCode) res.status(err.statusCode);
+    next(err);
+  }
 });
 
 app.use('/api/auth', authRoutes);
@@ -72,26 +119,17 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
-async function startServer() {
-  try {
-    await connectDB();
-
-    const autoSeed = process.env.AUTO_SEED !== 'false';
-    if (autoSeed) {
-      const userCount = await User.countDocuments();
-      if (userCount === 0) {
-        console.log('Empty database detected. Seeding EcoCycle demonstration data...');
-        await seedDatabase({ clearExisting: false });
-      }
-    }
-
-    app.listen(PORT, () => {
-      console.log(`EcoCycle backend listening on http://localhost:${PORT}`);
+if (require.main === module && !process.env.VERCEL) {
+  ensureInitialized()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`EcoCycle backend listening on http://localhost:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Failed to start EcoCycle backend:', err);
+      process.exit(1);
     });
-  } catch (err) {
-    console.error('Failed to start EcoCycle backend:', err);
-    process.exit(1);
-  }
 }
 
-startServer();
+module.exports = app;
