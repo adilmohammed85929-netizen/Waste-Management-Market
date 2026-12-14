@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="24" fill="#DCFCE7"/>
+  <circle cx="510" cy="110" r="80" fill="#BBF7D0"/>
+  <g transform="translate(190, 85)">
+    <path d="M130 215 C130 215 45 170 45 95 C45 45 95 25 130 25 C165 25 215 45 215 95 C215 170 130 215 130 215 Z" fill="#198754" opacity="0.2" stroke="#14532D" stroke-width="5"/>
+    <path d="M130 215 V70 M130 140 L175 100 M130 115 L90 85" stroke="#14532D" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="320" y="370" text-anchor="middle" fill="#14532D" font-family="Inter, sans-serif" font-size="22" font-weight="700">ORGANIC &amp; COMPOST FEEDSTOCK</text>
+</svg>

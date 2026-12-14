@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #f8fafc;
+    color: #1f2937;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .eco-card {
+    @apply bg-white rounded-2xl border border-emerald-100/80 shadow-card transition-all duration-200;
+  }
+  .eco-card-hover {
+    @apply eco-card hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#198754] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#14532D] focus:outline-none focus:ring-2 focus:ring-[#198754]/40 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#DCFCE7] px-5 py-2.5 text-sm font-semibold text-[#14532D] transition-all duration-200 hover:bg-emerald-200 focus:outline-none focus:ring-2 focus:ring-[#198754]/30;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-[#1F2937] transition-all duration-200 hover:border-[#198754] hover:text-[#198754];
+  }
+  .eco-input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1F2937] placeholder-slate-400 transition focus:border-[#198754] focus:outline-none focus:ring-2 focus:ring-[#198754]/20;
+  }
+}

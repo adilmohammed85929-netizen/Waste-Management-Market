@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="24" fill="#FCE7F3"/>
+  <circle cx="130" cy="300" r="85" fill="#FBCFE8"/>
+  <g transform="translate(190, 85)">
+    <path d="M70 30 L105 15 C115 35 145 35 155 15 L190 30 L235 80 L205 112 L185 95 V225 H75 V95 L55 112 L25 80 Z" fill="#FFFFFF" stroke="#BE185D" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="130" cy="125" r="28" fill="#DCFCE7" stroke="#198754" stroke-width="4"/>
+  </g>
+  <text x="320" y="370" text-anchor="middle" fill="#831843" font-family="Inter, sans-serif" font-size="22" font-weight="700">TEXTILE &amp; FABRIC RECOVERY</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="24" fill="#ECFDF5"/>
+  <circle cx="520" cy="100" r="80" fill="#D1FAE5"/>
+  <g transform="translate(165, 85)">
+    <rect x="25" y="25" width="210" height="140" rx="14" fill="#1F2937" stroke="#14532D" stroke-width="5"/>
+    <rect x="43" y="43" width="174" height="104" rx="6" fill="#DCFCE7"/>
+    <path d="M105 95 L130 70 L155 95 M130 70 V122" stroke="#198754" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5 180 H255 L270 210 H-10 Z" fill="#374151"/>
+    <rect x="240" y="95" width="60" height="110" rx="10" fill="#FFFFFF" stroke="#198754" stroke-width="4"/>
+    <rect x="252" y="112" width="36" height="62" rx="4" fill="#BBF7D0"/>
+  </g>
+  <text x="320" y="370" text-anchor="middle" fill="#14532D" font-family="Inter, sans-serif" font-size="22" font-weight="700">CERTIFIED ELECTRONIC WASTE</text>
+</svg>

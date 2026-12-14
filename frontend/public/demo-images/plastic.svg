@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="100%" stop-color="#BBF7D0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="420" rx="24" fill="url(#bg)"/>
+  <circle cx="520" cy="95" r="70" fill="#86EFAC" opacity="0.5"/>
+  <circle cx="110" cy="340" r="90" fill="#198754" opacity="0.12"/>
+  <g transform="translate(185, 80)">
+    <rect x="35" y="45" width="76" height="190" rx="20" fill="#FFFFFF" stroke="#198754" stroke-width="5"/>
+    <rect x="53" y="16" width="40" height="29" rx="6" fill="#14532D"/>
+    <rect x="46" y="105" width="54" height="58" rx="8" fill="#DCFCE7"/>
+    <path d="M65 134 L73 122 L81 134 M65 142 L81 142" stroke="#198754" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="155" y="75" width="70" height="160" rx="18" fill="#ECFDF5" stroke="#14532D" stroke-width="5"/>
+    <rect x="173" y="48" width="34" height="27" rx="5" fill="#198754"/>
+    <path d="M167 135 H213 M167 165 H213" stroke="#86EFAC" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="320" y="370" text-anchor="middle" fill="#14532D" font-family="Inter, sans-serif" font-size="22" font-weight="700">SORTED PET &amp; HDPE PLASTIC</text>
+</svg>

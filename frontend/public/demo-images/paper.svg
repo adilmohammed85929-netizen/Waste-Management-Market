@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <rect width="640" height="420" rx="24" fill="#FEF3C7"/>
+  <circle cx="120" cy="100" r="80" fill="#FDE68A" opacity="0.7"/>
+  <circle cx="530" cy="320" r="85" fill="#198754" opacity="0.1"/>
+  <g transform="translate(170, 95)">
+    <rect x="20" y="90" width="260" height="125" rx="12" fill="#D97706" opacity="0.2" stroke="#B45309" stroke-width="4"/>
+    <rect x="40" y="45" width="220" height="110" rx="10" fill="#FFFBEB" stroke="#92400E" stroke-width="4"/>
+    <line x1="70" y1="75" x2="210" y2="75" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+    <line x1="70" y1="100" x2="180" y2="100" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+    <line x1="70" y1="125" x2="225" y2="125" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+    <rect x="135" y="155" width="32" height="60" fill="#198754" opacity="0.8"/>
+  </g>
+  <text x="320" y="370" text-anchor="middle" fill="#78350F" font-family="Inter, sans-serif" font-size="22" font-weight="700">PAPER &amp; CORRUGATED CARDBOARD</text>
+</svg>
